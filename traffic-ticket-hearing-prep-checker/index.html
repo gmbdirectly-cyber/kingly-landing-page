@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Ticket Hearing-Prep Checker — Kingly Digital</title>
+<meta name="description" content="Answer a few questions about your NYC ticket. Get your venue, your fine, your points, your deadlines, and your hearing-prep checklist. Built on the NYC Traffic Ticket Defense Kit by George Brown.">
+<style>
+  :root{
+    --ink:#1c1a17; --paper:#fdfbf7; --card:#ffffff; --line:#e3ddd2;
+    --accent:#8a5a1d; --accent-ink:#ffffff; --soft:#f3eee4; --warn:#8f1d1d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.5;
+    padding:20px 16px 48px;
+  }
+  .wrap{max-width:640px; margin:0 auto;}
+  h1{font-size:1.65rem; line-height:1.2; margin-bottom:8px;}
+  h2{font-size:1.15rem; margin:0 0 8px;}
+  p{margin-bottom:12px;}
+  .sub{font-size:1.02rem; color:#44403a;}
+  .brand{font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:.78rem; color:var(--accent); margin-bottom:10px;}
+  form{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-top:18px;}
+  label{display:block; font-weight:600; margin:16px 0 6px;}
+  label:first-child{margin-top:0;}
+  .hint{font-weight:400; font-size:.88rem; color:#5c564d; margin-top:2px; display:block;}
+  select,input[type="date"]{
+    width:100%; font-size:1.05rem; padding:12px; border:1px solid var(--line);
+    border-radius:8px; background:#fff; color:var(--ink); min-height:48px;
+  }
+  fieldset{border:1px solid var(--line); border-radius:8px; padding:10px 12px 12px; margin-top:16px;}
+  legend{font-weight:600; padding:0 4px;}
+  .radio-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .radio-row label{
+    margin:0; font-weight:500; border:1px solid var(--line); border-radius:8px;
+    padding:10px 14px; cursor:pointer; flex:1; text-align:center; min-width:130px;
+  }
+  .radio-row input{margin-right:6px;}
+  button{
+    width:100%; margin-top:20px; background:var(--accent); color:var(--accent-ink);
+    border:none; border-radius:8px; font-size:1.08rem; font-weight:700;
+    padding:14px; cursor:pointer; min-height:52px;
+  }
+  button:active{opacity:.85;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px; margin-top:16px;
+  }
+  .card .big{font-size:1.25rem; font-weight:700; margin-bottom:6px;}
+  .card ul{margin:6px 0 4px 20px;}
+  .card li{margin-bottom:6px;}
+  .card p:last-child{margin-bottom:0;}
+  .warnbox{
+    background:var(--soft); border:1px solid var(--line); border-left:4px solid var(--warn);
+    border-radius:10px; padding:14px 16px; margin-top:16px; font-size:.98rem;
+  }
+  .note{
+    background:var(--soft); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; margin-top:22px; font-size:.98rem;
+  }
+  footer{margin-top:30px; font-size:.92rem; color:#44403a; border-top:1px solid var(--line); padding-top:16px;}
+  footer a{color:var(--accent); font-weight:600;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="brand">Kingly Digital</p>
+  <h1>Traffic Ticket Hearing-Prep Checker</h1>
+  <p class="sub">Built on the <em>NYC Traffic Ticket Defense Kit</em> by George Brown. Answer a few questions about your ticket. Get your venue, your fine, your points, your deadlines, and your hearing-prep checklist. New York City tickets only.</p>
+
+  <form id="chk" autocomplete="off">
+    <fieldset style="margin-top:0;">
+      <legend>What kind of ticket?</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="ttype" value="camera" checked> Camera ticket — it came in the mail</label>
+        <label><input type="radio" name="ttype" value="officer"> Officer ticket — an officer handed it to me</label>
+      </div>
+    </fieldset>
+
+    <div id="cameraFields">
+      <label for="camKind">Which camera?
+        <span class="hint">It's on the Notice of Liability that came in the mail.</span>
+      </label>
+      <select id="camKind">
+        <option value="speed">Speed camera</option>
+        <option value="redlight">Red-light camera</option>
+        <option value="buslane">Bus-lane camera</option>
+      </select>
+
+      <div id="busFields" class="hidden">
+        <label for="priors">Bus-lane camera tickets in the last 12 months, before this one
+          <span class="hint">Bus-lane fines climb with each repeat inside 12 months. This one is counted after the ones you enter here.</span>
+        </label>
+        <select id="priors">
+          <option value="0">None — this is my first</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4 or more</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="officerFields" class="hidden">
+      <label for="violation">The violation on the ticket
+        <span class="hint">Pick the closest match. The list and the point values are DMV's.</span>
+      </label>
+      <select id="violation"></select>
+
+      <label for="plea">Where do you stand on a plea?</label>
+      <select id="plea">
+        <option value="undecided">I haven't decided</option>
+        <option value="notguilty">I'm pleading not guilty</option>
+        <option value="guilty">I already pleaded guilty / paid</option>
+      </select>
+
+      <div id="hearingFields">
+        <label for="hearingDate">Hearing date, if one is scheduled
+          <span class="hint">Leave blank if you don't have one yet — the date on the ticket governs until you do.</span>
+        </label>
+        <input type="date" id="hearingDate">
+      </div>
+    </div>
+
+    <label for="ticketDate">Date of the ticket or notice
+      <span class="hint">Camera ticket: use the date on the Notice of Liability — the 30-day clock runs from it. Officer ticket: use the violation date — your points are figured from it.</span>
+    </label>
+    <input type="date" id="ticketDate" required>
+
+    <button type="submit">Check my ticket</button>
+  </form>
+
+  <div id="out"></div>
+
+  <footer>
+    <p>This checker runs the routing, deadlines, and prep system from the <strong>NYC Traffic Ticket Defense Kit</strong> — the full system covers defenses, hearing scripts, and case walk-throughs. <a href="https://payhip.com/b/SCOKZ">Get the Kit — $25 on Payhip</a>.</p>
+    <p><strong>General information, not legal advice.</strong> This checker tells you where your ticket lives and how to walk in ready. It does not predict outcomes, and it does not estimate what a ticket does to your insurance — DMV doesn't publish that; insurers run their own point systems.</p>
+    <p>Figures verified December 4, 2026, against the New York State DMV (driver point system, the February 16, 2026 point-value changes, and the TVB plea and hearing page), NYC311, and the NYC Department of Finance bus-lane schedule. Fines, points, and deadlines can change — confirm against the notice or ticket in your hand.</p>
+    <p>Nothing you type here is stored or sent anywhere. Your answers are worked out on your device, in this page.</p>
+  </footer>
+
+</div>
+
+<script>
+// === CHECK LOGIC START ===
+// Pure logic, no DOM. Dates are "YYYY-MM-DD" strings, handled in UTC.
+// Sources (verified 2026-12-04):
+// - Point values: NY DMV "The New York State Driver Point System" (dmv.ny.gov),
+//   with pre/post values from DMV's announcement of the changes enforceable
+//   February 16, 2026. old === null means the old value is not a single number
+//   (work-zone speeding was pointed "based on speed" before the change).
+// - Camera fines and penalty clock: NYC311 camera-violation facts and NYC DOT.
+// - Bus-lane escalation: NYC Department of Finance bus-lane camera schedule
+//   (Title 19 §39-18; VTL §1111-c) — $50/$100/$150/$200/$250 within 12 months.
+// - Speeding fine ranges: VTL §1180(h)(1), official text via NY Senate
+//   legislation — ranges only, before the mandatory surcharge. All other
+//   officer-ticket fines are judge-set; no figure is invented for them.
+// - TVB plea/hearing rules: NY DMV "Plead To or Pay NYC 'TVB' Traffic Tickets."
+var CHANGE_DATE = "2026-02-16";
+
+var VIOLATIONS = [
+  {id:"speed-unspec",    label:"Speeding (speed not specified)", old:3, now:3},
+  {id:"speed-1-10",      label:"Speeding — 1 to 10 mph over the limit", old:3, now:3, range:"$45–$150"},
+  {id:"speed-11-20",     label:"Speeding — 11 to 20 mph over the limit", old:4, now:4, range:"$90–$300"},
+  {id:"speed-21-30",     label:"Speeding — 21 to 30 mph over the limit", old:6, now:6, range:"$90–$300"},
+  {id:"speed-31-40",     label:"Speeding — 31 to 40 mph over the limit", old:8, now:8, range:"$180–$600"},
+  {id:"speed-40plus",    label:"Speeding — more than 40 mph over the limit", old:11, now:11, range:"$180–$600"},
+  {id:"speed-workzone",  label:"Speeding in a work zone", old:null, now:8},
+  {id:"alcohol-drug",    label:"Alcohol- or drug-related driving incident", old:0, now:11},
+  {id:"auo",             label:"Aggravated unlicensed operation", old:0, now:11},
+  {id:"bridge",          label:"Over-height vehicle / bridge strike", old:0, now:8},
+  {id:"reckless",        label:"Reckless driving", old:5, now:5},
+  {id:"school-bus",      label:"Passing a stopped school bus", old:5, now:8},
+  {id:"leave-scene-pi",  label:"Leaving the scene of a personal-injury crash", old:3, now:5},
+  {id:"due-care",        label:"Failure to exercise due care", old:2, now:5},
+  {id:"facilitating-auo",label:"Facilitating aggravated unlicensed operation", old:0, now:5},
+  {id:"speed-contest",   label:"Speed contests and races", old:0, now:5},
+  {id:"brakes",          label:"Inadequate brakes", old:4, now:4, note:"It drops to 2 points if you were driving your employer's vehicle."},
+  {id:"tailgating",      label:"Following too closely (tailgating)", old:4, now:4},
+  {id:"phone",           label:"Using a mobile phone or portable electronic device while driving", old:5, now:5},
+  {id:"improper-passing",label:"Improper passing, unsafe lane change, drove left of center, or drove wrong direction", old:3, now:3},
+  {id:"signal",          label:"Violation involving a traffic signal, stop sign, or yield sign", old:3, now:3},
+  {id:"yield",           label:"Failing to yield the right-of-way", old:3, now:3},
+  {id:"railroad",        label:"Railroad crossing violation", old:5, now:5},
+  {id:"leave-scene-pd",  label:"Leaving the scene of an incident with property damage or injury to a domestic animal", old:3, now:3},
+  {id:"restraint",       label:"Safety restraint violation involving a person under 16", old:3, now:3},
+  {id:"other-moving",    label:"Any other moving violation", old:2, now:2}
+];
+
+var BUS_LANE_FINES = [50, 100, 150, 200, 250]; // by offense number within 12 months, capped at the last
+
+function parseDate(s){
+  if(!s) return null;
+  var p = s.split("-");
+  if(p.length !== 3) return null;
+  return Date.UTC(parseInt(p[0],10), parseInt(p[1],10) - 1, parseInt(p[2],10));
+}
+function addDays(ms, n){ return ms + n * 86400000; }
+function fmtDate(ms){
+  var d = new Date(ms);
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  return months[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
+}
+function findViolation(id){
+  for(var i = 0; i < VIOLATIONS.length; i++){ if(VIOLATIONS[i].id === id) return VIOLATIONS[i]; }
+  return null;
+}
+
+function buildReport(inp, todayStr){
+  var ticketMs = parseDate(inp.ticketDate);
+  var todayMs = parseDate(todayStr);
+  if(ticketMs === null){
+    return {error: "Enter the date of the ticket or notice — your deadlines and points are figured from it."};
+  }
+  if(ticketMs > todayMs){
+    return {error: "That date is in the future. Use the date on the ticket or notice in your hand."};
+  }
+  var days = Math.round((todayMs - ticketMs) / 86400000);
+  var out = {days: days, sections: []};
+
+  if(inp.type === "camera"){
+    // --- Fine, with bus-lane escalation ---
+    var baseFine, fineText;
+    if(inp.camKind === "buslane"){
+      var idx = Math.min(inp.priors, 4);
+      baseFine = BUS_LANE_FINES[idx];
+      var which = ["first","second","third","fourth","fifth or later"][idx];
+      fineText = "$" + baseFine + " — this is your " + which + " bus-lane camera violation inside 12 months. The schedule climbs $50 → $100 → $150 → $200 → $250 by repeat count (NYC Department of Finance, Title 19 §39-18).";
+    } else {
+      baseFine = 50;
+      fineText = "$50. Camera fines in NYC are flat — " + (inp.camKind === "speed" ? "speed" : "red-light") + " camera tickets are $50 whether it's your first or your fifth.";
+    }
+    // --- Penalty clock (DOF/NYC311): $25 at 30 days, final notice ~65, judgment ~75 ---
+    var penalty = days >= 30 ? 25 : 0;
+    var respondBy = fmtDate(addDays(ticketMs, 30));
+    var fineSection = fineText;
+    if(penalty){
+      fineSection += " A $25 penalty has been added because the 30-day window passed — your total on the fine itself is $" + (baseFine + penalty) + ".";
+    }
+    out.sections.push({id:"venue", title:"Your venue",
+      big:"NYC Department of Finance (DOF)",
+      body:"Camera tickets never go to TVB and never touch your license. DOF handles them — you can pay or dispute online, by mail, or in person. The notice is against the vehicle's owner, whoever was driving."});
+    out.sections.push({id:"fine", title:"Your fine", big:"$" + baseFine + (penalty ? " + $25 penalty" : ""), body:fineSection});
+    out.sections.push({id:"points", title:"Points",
+      big:"No points",
+      body:"Camera tickets never add points to a license — not for speed, not for red light, not for bus lane. There is no points math to do on a camera ticket."});
+    var dl;
+    if(days < 30){
+      dl = "You are " + days + " day" + (days === 1 ? "" : "s") + " in. Pay or dispute by <strong>" + respondBy + "</strong> — 30 days from the notice date — and no penalty is added.";
+    } else if(days < 65){
+      dl = "The 30-day window closed on <strong>" + respondBy + "</strong>, so the $25 penalty is on. A final notice comes around day 65 (" + fmtDate(addDays(ticketMs, 65)) + "). Act before then.";
+    } else if(days < 75){
+      dl = "You're past the final-notice stage (day 65 was " + fmtDate(addDays(ticketMs, 65)) + "). Judgment lands around day 75 (" + fmtDate(addDays(ticketMs, 75)) + ") — pay or dispute now.";
+    } else {
+      dl = "This notice is around day " + days + " — past the ~75-day judgment point (" + fmtDate(addDays(ticketMs, 75)) + "). In judgment, interest is added at 9% a year and the vehicle can be booted or towed over unpaid judgment debt. Deal with it now.";
+    }
+    out.sections.push({id:"deadlines", title:"Your deadlines", body:dl});
+    out.sections.push({id:"plea", title:"Your two moves",
+      body:"<strong>Pay it.</strong> The fine is the fine — paying closes the notice, and there are no points either way.<br><strong>Dispute it.</strong> Request a hearing with DOF (online, by mail, or in person) and say why the notice is wrong. Disputing inside the 30 days keeps the $25 penalty off while it's decided. If a judge rules against you, the decision letter explains DOF's appeal step and its deadline."});
+    out.sections.push({id:"prep", title:"If you're disputing — evidence to gather",
+      list:[
+        "The Notice of Liability itself, and the photos or video on it — check the plate, the vehicle, the date, and the time.",
+        "Anything that puts the vehicle somewhere else, or shows it wasn't yours: a police report if the car was stolen, plate surrender or transfer records, repair-shop or location records.",
+        "For a bus-lane notice: anything showing you were turning, dropping off, or out of the lane at the first chance — the legal reasons a vehicle can be in the lane.",
+        "Copies of everything you send. Keep the originals."
+      ]});
+    out.fineTotal = baseFine + penalty;
+    return out;
+  }
+
+  // --- Officer-issued (TVB) ---
+  var v = findViolation(inp.violation);
+  if(!v) return {error: "Pick the violation on the ticket."};
+  var pre = inp.ticketDate < CHANGE_DATE;
+  var pts = pre ? v.old : v.now;
+
+  out.sections.push({id:"venue", title:"Your venue",
+    big:"Traffic Violations Bureau (TVB)",
+    body:"An officer handed you this ticket, so it's a moving violation — in the five boroughs those are heard by the DMV's Traffic Violations Bureau, not a criminal court and not the Department of Finance."});
+
+  var fineBody;
+  if(v.range){
+    fineBody = "The statute (VTL §1180) sets the range for this speeding band at <strong>" + v.range + "</strong>, before the mandatory state surcharge. Where inside the range is the judge's call at the hearing — there is no single fixed figure, and this checker won't invent one.";
+  } else if(v.id === "speed-workzone"){
+    fineBody = "Work-zone speeding fines are set by the judge within a statutory range that runs higher than regular speeding. The amount on your ticket and the hearing decide it — there is no single fixed figure, and this checker won't invent one.";
+  } else {
+    fineBody = "There is no published fixed fine for this violation. It is set by the judge within a statutory range, plus the mandatory state surcharge if you're convicted. The amount on your ticket and the hearing decide it — this checker won't invent a figure.";
+  }
+  out.sections.push({id:"fine", title:"Your fine", body:fineBody});
+
+  var ptsSection;
+  if(pts === null){
+    ptsSection = {id:"points", title:"Points", big:"Depends on your speed",
+      body:"Before February 16, 2026, work-zone speeding was pointed at the regular speeding rate for how far over the limit you were — there was no single work-zone number to look up, and this checker doesn't guess. Under today's table, work-zone speeding is a flat 8 points. Your ticket or your DMV record shows the rate that applies to you."};
+  } else {
+    var pb = "A conviction on this violation adds <strong>" + pts + " points</strong> to your record. Points count from the violation date — " + fmtDate(ticketMs) + " — not the conviction date, only land if you're convicted, and count toward your total for 24 months.";
+    if(pre && v.now !== v.old){
+      pb += " Your date is before the February 16, 2026 change, so the old value applies — under today's table this same violation carries " + v.now + " points.";
+    }
+    if(!pre && v.old !== null && v.old !== v.now){
+      pb += " This value went up on February 16, 2026 — it was " + v.old + " points for violations before that date.";
+    }
+    if(v.note) pb += " " + v.note;
+    ptsSection = {id:"points", title:"Points", big:pts + " points", body:pb};
+    if(pts >= 6){
+      ptsSection.warn = "This violation alone is at or over the 6-point line. If your record reaches 6 or more points in 18 months, DMV adds a Driver Responsibility Assessment — a separate fee, on top of the fine and surcharge, paid to DMV over 3 years.";
+    }
+    if(pts >= 11){
+      ptsSection.warn = (ptsSection.warn ? ptsSection.warn + " " : "") + "And 11 points in 24 months can mean a suspended license.";
+    }
+  }
+  out.sections.push(ptsSection);
+  out.points = pts;
+
+  // --- Deadlines ---
+  var dlBody;
+  if(inp.plea === "guilty"){
+    dlBody = "You already pleaded guilty, and a guilty plea cannot be changed (DMV's rule, not this page's). What matters now is the payment due date on your receipt or notice — fines, fees, and surcharges unpaid past their due date can suspend your license.";
+  } else if(inp.hearingDate){
+    dlBody = "Your hearing is <strong>" + fmtDate(parseDate(inp.hearingDate)) + "</strong>, at the TVB office for the borough where the ticket was issued. If that date stops working, reschedule <em>before</em> it — online (the online service allows one reschedule), by mail, or by phone at (718) 488-5710. If you don't show and don't submit a Statement in Place of Personal Appearance, your driving privilege can be suspended, extra fines can be added, and you can be convicted by default.";
+  } else {
+    dlBody = "No hearing date entered — the date on the ticket governs. Plead and schedule through DMV online, by mail, or by phone at (718) 488-5710. Do not let the ticket sit: if you never answer it, your license is suspended for failure to answer, and ignoring it after that becomes a default conviction — the same as being found guilty.";
+  }
+  out.sections.push({id:"deadlines", title:"Your deadlines", body:dlBody});
+
+  // --- Plea options ---
+  if(inp.plea !== "guilty"){
+    out.sections.push({id:"plea", title:"Plea options — and what each costs",
+      body:"<strong>Plead guilty (paying is pleading guilty).</strong> The plea is final — it cannot be changed. The fine and the mandatory surcharge come due, the points above go on your record, and the Driver Responsibility Assessment can follow at 6+ points.<br><strong>Plead not guilty.</strong> It costs nothing to plead not guilty. You get a hearing, in person, virtually, or by written Statement in Place of Personal Appearance. The officer testifies first; you can question the officer, bring witnesses and evidence, and testify or not — you cannot be found guilty for staying silent. The judge can only convict on clear and convincing evidence. If you're found guilty anyway, you can appeal on DMV form AA-33."});
+    out.sections.push({id:"prep", title:"Hearing-prep checklist",
+      list:[
+        "Your ticket, and any hearing notice or confirmation with your hearing date on it.",
+        "Your driver license.",
+        "Your evidence: photos, a diagram of the spot, dashcam video, documents or records that back your version — bring copies you can leave with the judge.",
+        "Witnesses: anyone who saw it can testify. Line them up for the date, or use the Statement in Place of Personal Appearance if appearing is the problem.",
+        "Your account of what happened, written down while it's fresh: date, time, place, weather, traffic, what the officer said.",
+        "A format decision: in person, virtual, or SIPOPA (a written statement — the judge holds the hearing and emails the decision).",
+        "If the date breaks: reschedule before the hearing date — online (once), by mail, or by phone at (718) 488-5710. A no-show risks suspension and a default conviction.",
+        "Arrive or log on early. Bringing someone to interpret? Tell the judge or the clerk at check-in."
+      ]});
+  } else {
+    out.sections.push({id:"plea", title:"Where a guilty plea leaves you",
+      body:"The plea is final and the conviction stands. The points above are on your record from the violation date. If the total reaches 6 or more points in 18 months, expect the Driver Responsibility Assessment on top — paid to DMV over 3 years. Pay everything by its due date; unpaid fines can suspend your license."});
+  }
+  return out;
+}
+// === CHECK LOGIC END ===
+
+<script>
+(function(){
+  var sel = document.getElementById("violation");
+  VIOLATIONS.forEach(function(v){
+    var o = document.createElement("option");
+    o.value = v.id; o.textContent = v.label;
+    sel.appendChild(o);
+  });
+  sel.value = "speed-11-20";
+
+  function todayStr(){
+    var d = new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+
+  function sync(){
+    var type = document.querySelector('input[name="ttype"]:checked').value;
+    document.getElementById("cameraFields").classList.toggle("hidden", type !== "camera");
+    document.getElementById("officerFields").classList.toggle("hidden", type !== "officer");
+    var cam = document.getElementById("camKind").value;
+    document.getElementById("busFields").classList.toggle("hidden", !(type === "camera" && cam === "buslane"));
+    var plea = document.getElementById("plea").value;
+    document.getElementById("hearingFields").classList.toggle("hidden", plea === "guilty");
+  }
+
+  function render(){
+    sync();
+    var type = document.querySelector('input[name="ttype"]:checked').value;
+    var inp = {
+      type: type,
+      camKind: document.getElementById("camKind").value,
+      priors: parseInt(document.getElementById("priors").value, 10),
+      violation: document.getElementById("violation").value,
+      plea: document.getElementById("plea").value,
+      hearingDate: document.getElementById("hearingDate").value || null,
+      ticketDate: document.getElementById("ticketDate").value
+    };
+    var out = document.getElementById("out");
+    if(!inp.ticketDate){ out.innerHTML = ""; return; }
+    var res = buildReport(inp, todayStr());
+    if(res.error){
+      out.innerHTML = '<div class="note"><strong>' + res.error + "</strong></div>";
+      return;
+    }
+    var html = "";
+    res.sections.forEach(function(s){
+      html += '<div class="card"><h2>' + s.title + "</h2>";
+      if(s.big) html += '<p class="big">' + s.big + "</p>";
+      if(s.body) html += "<p>" + s.body + "</p>";
+      if(s.list){
+        html += "<ul>";
+        s.list.forEach(function(li){ html += "<li>" + li + "</li>"; });
+        html += "</ul>";
+      }
+      html += "</div>";
+      if(s.warn) html += '<div class="warnbox"><strong>Watch it:</strong> ' + s.warn + "</div>";
+    });
+    out.innerHTML = html;
+  }
+
+  document.getElementById("chk").addEventListener("submit", function(e){
+    e.preventDefault();
+    render();
+    document.getElementById("out").scrollIntoView({behavior:"smooth"});
+  });
+  document.getElementById("chk").addEventListener("change", render);
+  sync();
+})();
+</script>
+</body>
+</html>
