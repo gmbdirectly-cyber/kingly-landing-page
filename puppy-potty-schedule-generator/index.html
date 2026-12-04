@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puppy Potty Schedule Generator — Kingly Digital</title>
+<meta name="description" content="Answer a few questions. Get your apartment puppy's potty schedule, trip by trip. Built on The Apartment Puppy Potty System by George Brown.">
+<style>
+  :root{
+    --ink:#1c1a17; --paper:#fdfbf7; --card:#ffffff; --line:#e3ddd2;
+    --accent:#8a5a1d; --accent-ink:#ffffff; --soft:#f3eee4; --warn:#8f1d1d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.5;
+    padding:20px 16px 48px;
+  }
+  .wrap{max-width:640px; margin:0 auto;}
+  h1{font-size:1.65rem; line-height:1.2; margin-bottom:8px;}
+  h2{font-size:1.15rem; margin:26px 0 10px;}
+  p{margin-bottom:12px;}
+  .sub{font-size:1.02rem; color:#44403a;}
+  .brand{font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:.78rem; color:var(--accent); margin-bottom:10px;}
+  form{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-top:18px;}
+  label{display:block; font-weight:600; margin:16px 0 6px;}
+  label:first-child{margin-top:0;}
+  .hint{font-weight:400; font-size:.88rem; color:#5c564d; margin-top:2px;}
+  select,input[type="time"]{
+    width:100%; font-size:1.05rem; padding:12px; border:1px solid var(--line);
+    border-radius:8px; background:#fff; color:var(--ink); min-height:48px;
+  }
+  fieldset{border:1px solid var(--line); border-radius:8px; padding:10px 12px 12px; margin-top:16px;}
+  legend{font-weight:600; padding:0 4px;}
+  .radio-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .radio-row label{
+    margin:0; font-weight:500; border:1px solid var(--line); border-radius:8px;
+    padding:10px 14px; cursor:pointer; flex:1; text-align:center; min-width:130px;
+  }
+  .radio-row input{margin-right:6px;}
+  .check{display:flex; align-items:center; gap:8px; font-weight:600; margin:16px 0 6px;}
+  .check input{width:20px; height:20px;}
+  button{
+    width:100%; margin-top:20px; background:var(--accent); color:var(--accent-ink);
+    border:none; border-radius:8px; font-size:1.08rem; font-weight:700;
+    padding:14px; cursor:pointer; min-height:52px;
+  }
+  button:active{opacity:.85;}
+  .interval-note{
+    background:var(--soft); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; margin-top:22px; font-size:.98rem;
+  }
+  ol.schedule{list-style:none; margin-top:6px;}
+  ol.schedule li{
+    display:flex; gap:12px; padding:11px 4px; border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  ol.schedule .time{font-weight:700; white-space:nowrap; min-width:82px;}
+  ol.schedule li.meal .time{color:var(--accent);}
+  ol.schedule li.warn{color:var(--warn);}
+  ol.schedule li.warn .time{color:var(--warn);}
+  .triggers{background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:22px;}
+  .triggers ul{margin:8px 0 4px 20px;}
+  .triggers li{margin-bottom:6px;}
+  footer{margin-top:30px; font-size:.92rem; color:#44403a; border-top:1px solid var(--line); padding-top:16px;}
+  footer a{color:var(--accent); font-weight:600;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="brand">Kingly Digital</p>
+  <h1>Puppy Potty Schedule Generator</h1>
+  <p class="sub">Built on <em>The Apartment Puppy Potty System</em> by George Brown. Answer a few questions. Get your puppy's day, trip by trip — built for apartment living, where the bathroom is a hallway and an elevator away.</p>
+
+  <form id="gen" autocomplete="off">
+    <label for="age">Your puppy's age
+      <span class="hint">Sets the longest gap between trips, from the book's age table.</span>
+    </label>
+    <select id="age">
+      <option value="60">8–10 weeks</option>
+      <option value="120" selected>About 3 months</option>
+      <option value="180">About 4 months</option>
+      <option value="240">5–6 months</option>
+    </select>
+
+    <fieldset>
+      <legend>What kind of day?</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="daytype" value="off" checked> Day off — I'm home</label>
+        <label><input type="radio" name="daytype" value="work"> Workday — I'm away</label>
+      </div>
+    </fieldset>
+
+    <label for="wake">You and the puppy wake up at</label>
+    <input type="time" id="wake" value="06:30">
+
+    <label for="breakfast">Breakfast is at</label>
+    <input type="time" id="breakfast" value="07:00">
+
+    <div class="check">
+      <input type="checkbox" id="middayOn" checked>
+      <label for="middayOn" style="margin:0;">We feed a midday meal</label>
+    </div>
+    <input type="time" id="midday" value="12:30">
+
+    <label for="evening">Evening meal is at</label>
+    <input type="time" id="evening" value="17:30">
+
+    <label for="cutoff">Last big drink of water
+      <span class="hint">The book's rule: last big drink in the early evening, around 7–8 p.m., so the puppy can sleep through.</span>
+    </label>
+    <input type="time" id="cutoff" value="19:30">
+
+    <div id="workFields" class="hidden">
+      <label for="leave">On a workday, you leave home at</label>
+      <input type="time" id="leave" value="08:30">
+
+      <label for="relief">Midday relief visit is at
+        <span class="hint">A walker, a neighbor, or your own lunch trip. Leave blank if nobody can come — the schedule will show the book's honest fallback.</span>
+      </label>
+      <input type="time" id="relief" value="13:00">
+
+      <label for="home">You get home at</label>
+      <input type="time" id="home" value="18:00">
+    </div>
+
+    <label for="bed">Your bedtime (the puppy's last trip, then the crate)</label>
+    <input type="time" id="bed" value="22:30">
+
+    <button type="submit">Build my schedule</button>
+  </form>
+
+  <div id="out"></div>
+
+  <div class="triggers">
+    <strong>Trips the clock can't schedule.</strong> The book's trigger list runs all day, on top of the times above. Take the puppy to the spot:
+    <ul>
+      <li>The moment it wakes from <em>every</em> nap — not just in the morning.</li>
+      <li>The second it comes out of the crate. No exceptions, no detours.</li>
+      <li>Right before it goes into the crate.</li>
+      <li>Before and after play or training.</li>
+      <li>The moment you see a tell — sniffing the ground, circling, pacing, suddenly restless.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>This generator runs the schedule system from <strong>The Apartment Puppy Potty System</strong> — the full guide covers the indoor station setup, the crate, nights, workdays, and the accident protocol. <a href="https://payhip.com/b/zS9Lf">Get the guide — $25 on Payhip</a>.</p>
+    <p>General information, not veterinary advice. If accidents keep happening even when the schedule is tight, get a vet check before you blame the training — the book says the same.</p>
+    <p>Nothing you type here is stored or sent anywhere. Your schedule is built on your device, in this page.</p>
+  </footer>
+
+</div>
+
+<script>
+// === SCHEDULE LOGIC START ===
+// Pure logic, no DOM. Times are minutes after midnight.
+// Source system: The Apartment Puppy Potty System (George Brown, Kingly Digital) —
+// Ch.2 age table + trigger list, Ch.5/Appendix A day-off sequence, Ch.8/Appendix A workday sequence.
+function buildSchedule(inp){
+  var interval = inp.interval; // minutes, from the book's age table
+  var rows = [];               // {t, kind: 'trip'|'meal'|'note'|'warn', text}
+  var eventTrips = [];         // {t, text} — trigger trips, always kept
+  var backbone = [];           // {t, text} — interval trips, yield to event trips
+
+  function trip(t, text){ eventTrips.push({t:t, text:text}); }
+  function row(t, kind, text){ rows.push({t:t, kind:kind, text:text}); }
+  function fmtGap(mins){
+    var h = Math.floor(mins/60), m = mins % 60;
+    if(h && m) return h + "h " + m + "m";
+    if(h) return h + (h === 1 ? " hour" : " hours");
+    return m + " minutes";
+  }
+
+  if(!(inp.bed > inp.wake)){
+    return {error: "Bedtime has to be after wake-up time. Check the two times and build again."};
+  }
+
+  // Wake-up trip — trigger #1 in the book, the most reliable one there is.
+  trip(inp.wake, "Trip to the spot — wake-up trip. Leash on, before anything else.");
+
+  // Meals and the post-meal trip (book: immediately after every meal).
+  var meals = [{t: inp.breakfast, name: "Breakfast", after: "right after breakfast. Expect a poop."}];
+  if(inp.middayOn) meals.push({t: inp.midday, name: "Midday meal", after: "right after the midday meal."});
+  meals.push({t: inp.evening, name: "Evening meal", after: "right after the evening meal."});
+  meals.forEach(function(m){
+    row(m.t, "meal", m.name + ".");
+    trip(m.t + 15, "Trip to the spot — " + m.after);
+  });
+
+  // Last big drink and the trip that follows it (book: a big drink means a trip within about half an hour).
+  row(inp.cutoff, "note", "Last big drink of the day. After this, water is off for the night.");
+  trip(inp.cutoff + 30, "Trip to the spot — about half an hour after the last big drink.");
+
+  // Final trip — last thing before bed, then the crate.
+  trip(inp.bed, "Final trip of the day — then into the crate for the night.");
+
+  if(inp.dayType === "work"){
+    // Final trip before leaving, then the puppy is settled (Ch.8).
+    trip(inp.leave - 15, "Final trip before you leave — then settle the puppy in the crate, or in the pen setup with the station.");
+
+    var awayStart = inp.leave, awayEnd = inp.home;
+    if(inp.relief !== null && inp.relief > inp.leave && inp.relief < inp.home){
+      trip(inp.relief, "Midday relief visit — trip to the spot, brief play, trip again, then settle the puppy.");
+      checkStretch(awayStart, inp.relief);
+      checkStretch(inp.relief, awayEnd);
+    } else {
+      row(inp.leave, "warn", "No midday relief visit is set. The book is blunt about this: a puppy left alone longer than it can hold it will have an accident — that is physics, not a training failure. Use the pen setup instead of the crate alone: crate with the door open at one end, the station at the other, so the puppy has a legal place to go.");
+      checkStretch(awayStart, awayEnd);
+    }
+    trip(inp.home, "You're home — straight to the spot, before you change, before you check your phone.");
+
+    function checkStretch(a, b){
+      var gap = b - a;
+      if(gap > interval){
+        row(a, "warn", "Heads up: this stretch alone runs " + fmtGap(gap) + " — longer than this age group's limit of about " + fmtGap(interval) + " between trips. The book's answer is a relief visit or the pen-and-station setup, not a longer wait.");
+      }
+    }
+
+    // Backbone trips only while someone is home.
+    addBackbone(inp.wake, inp.leave);
+    addBackbone(inp.home, inp.bed);
+  } else {
+    addBackbone(inp.wake, inp.bed);
+  }
+
+  function addBackbone(from, to){
+    for(var t = from + interval; t < to; t += interval){
+      backbone.push({t:t, text:"Scheduled trip to the spot."});
+    }
+  }
+
+  // Merge: event trips always stand; a backbone trip stands only if it is
+  // at least 25 minutes from every event trip and every placed backbone trip.
+  var placed = eventTrips.slice();
+  backbone.forEach(function(b){
+    var ok = true;
+    for(var i = 0; i < placed.length; i++){
+      if(Math.abs(placed[i].t - b.t) < 25){ ok = false; break; }
+    }
+    if(ok) placed.push(b);
+  });
+  placed.forEach(function(p){ rows.push({t:p.t, kind:"trip", text:p.text}); });
+
+  rows.sort(function(a, b){ return a.t - b.t; });
+  return {rows: rows, interval: interval};
+}
+// === SCHEDULE LOGIC END ===
+
+function toMins(v){
+  if(!v) return null;
+  var p = v.split(":");
+  return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+}
+function fmtTime(mins){
+  var h = Math.floor(mins / 60) % 24, m = mins % 60;
+  var ap = h >= 12 ? "PM" : "AM";
+  var h12 = h % 12; if(h12 === 0) h12 = 12;
+  return h12 + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+}
+function fmtInterval(mins){
+  return mins === 60 ? "1 hour" : (mins / 60) + " hours";
+}
+
+function render(){
+  var dayType = document.querySelector('input[name="daytype"]:checked').value;
+  document.getElementById("workFields").classList.toggle("hidden", dayType !== "work");
+  document.getElementById("midday").disabled = !document.getElementById("middayOn").checked;
+
+  var inp = {
+    interval: parseInt(document.getElementById("age").value, 10),
+    dayType: dayType,
+    wake: toMins(document.getElementById("wake").value),
+    breakfast: toMins(document.getElementById("breakfast").value),
+    middayOn: document.getElementById("middayOn").checked,
+    midday: toMins(document.getElementById("midday").value),
+    evening: toMins(document.getElementById("evening").value),
+    cutoff: toMins(document.getElementById("cutoff").value),
+    leave: toMins(document.getElementById("leave").value),
+    relief: toMins(document.getElementById("relief").value),
+    home: toMins(document.getElementById("home").value),
+    bed: toMins(document.getElementById("bed").value)
+  };
+
+  var out = document.getElementById("out");
+  var res = buildSchedule(inp);
+  if(res.error){
+    out.innerHTML = '<div class="interval-note"><strong>' + res.error + "</strong></div>";
+    return;
+  }
+  var html = '<div class="interval-note">For this age group, the book plans a trip at least every <strong>' +
+    fmtInterval(res.interval) + '</strong> while the puppy is awake. Treat that as a ceiling, not a target — plenty of puppies need to go sooner, especially after play. Your puppy\'s own log corrects the table within a few days.</div>';
+  html += '<h2>Your puppy\'s day</h2><ol class="schedule">';
+  res.rows.forEach(function(r){
+    html += '<li class="' + r.kind + '"><span class="time">' + fmtTime(r.t) + '</span><span>' + r.text + "</span></li>";
+  });
+  html += "</ol>";
+  out.innerHTML = html;
+}
+
+document.getElementById("gen").addEventListener("submit", function(e){
+  e.preventDefault();
+  render();
+  document.getElementById("out").scrollIntoView({behavior: "smooth"});
+});
+document.getElementById("gen").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
