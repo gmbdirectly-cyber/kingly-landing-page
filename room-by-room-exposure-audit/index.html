@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room-by-Room Exposure Audit — Kingly Digital</title>
+<meta name="description" content="Walk through your home room by room, tick the plastic you own or use, and get a prioritized swap list — High first, every swap carrying the book's evidence grade. Built on Reduce Your Microplastic Exposure by George Brown.">
+<style>
+  :root{
+    --ink:#1c1a17; --paper:#fdfbf7; --card:#ffffff; --line:#e3ddd2;
+    --accent:#8a5a1d; --accent-ink:#ffffff; --soft:#f3eee4; --warn:#8f1d1d;
+    --high:#8f1d1d; --med:#8a5a1d; --low:#5c564d;
+    --strong:#2e6b34; --emerging:#8a5a1d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.5;
+    padding:20px 16px 48px;
+  }
+  .wrap{max-width:640px; margin:0 auto;}
+  h1{font-size:1.65rem; line-height:1.2; margin-bottom:8px;}
+  h2{font-size:1.15rem; margin:0 0 8px;}
+  p{margin-bottom:12px;}
+  .sub{font-size:1.02rem; color:#44403a;}
+  .brand{font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:.78rem; color:var(--accent); margin-bottom:10px;}
+  .note{
+    background:var(--soft); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; margin-top:16px; font-size:.98rem;
+  }
+  .note p:last-child{margin-bottom:0;}
+  .disclaimer{
+    background:var(--soft); border:1px solid var(--line); border-left:4px solid var(--warn);
+    border-radius:10px; padding:14px 16px; margin-top:16px; font-size:.98rem;
+  }
+  .room{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px; margin-top:16px;
+  }
+  .item{
+    display:flex; gap:10px; align-items:flex-start;
+    padding:10px 0; border-top:1px solid var(--line); cursor:pointer;
+  }
+  .item:first-of-type{border-top:none;}
+  .item input[type="checkbox"]{width:22px; height:22px; margin-top:2px; flex:none; accent-color:var(--accent);}
+  .item-main{flex:1;}
+  .item-name{font-weight:600; display:block;}
+  .item-swap{display:block; font-size:.94rem; color:#44403a; margin-top:2px;}
+  .badges{display:block; margin-top:4px;}
+  .badge{
+    display:inline-block; font-size:.74rem; font-weight:700; letter-spacing:.03em;
+    border:1px solid var(--line); border-radius:999px; padding:2px 8px; margin-right:6px;
+    background:var(--soft); color:var(--ink);
+  }
+  .badge.high{color:var(--high); border-color:var(--high);}
+  .badge.med{color:var(--med); border-color:var(--med);}
+  .badge.low{color:var(--low);}
+  .badge.strong{color:var(--strong); border-color:var(--strong);}
+  .badge.emerging{color:var(--emerging); border-color:var(--emerging);}
+  button{
+    width:100%; margin-top:20px; background:var(--accent); color:var(--accent-ink);
+    border:none; border-radius:8px; font-size:1.08rem; font-weight:700;
+    padding:14px; cursor:pointer; min-height:52px;
+  }
+  button:active{opacity:.85;}
+  button.secondary{background:var(--card); color:var(--accent); border:1px solid var(--accent);}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px; margin-top:16px;
+  }
+  .card .big{font-size:1.25rem; font-weight:700; margin-bottom:6px;}
+  .card ul{margin:6px 0 4px 20px;}
+  .card li{margin-bottom:8px;}
+  .card p:last-child{margin-bottom:0;}
+  .snap{font-size:.96rem;}
+  .snap p{margin-bottom:6px;}
+  .snap p:last-child{margin-bottom:0;}
+  footer{margin-top:30px; font-size:.92rem; color:#44403a; border-top:1px solid var(--line); padding-top:16px;}
+  .hidden{display:none;}
+  @media print{
+    body{padding:0; background:#fff;}
+    .no-print{display:none !important;}
+    #results{display:block !important;}
+    .card,.room{border:none; padding:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="brand">Kingly Digital</p>
+  <h1>Room-by-Room Exposure Audit</h1>
+  <p class="sub">Built on <em>Reduce Your Microplastic Exposure</em> by George Brown. Walk through your home and car, tick every item you own or use, and get your swap list in the book's order — High priority first, every swap with the book's better option and its evidence grade.</p>
+
+  <div class="disclaimer no-print"><strong>General information, not medical advice.</strong> This audit turns Chapter 4 and Chapter 5 of the book into a checklist. It gives you no exposure score and no estimate of how many particles you take in — the book is plain that nobody can say precisely how much any one person takes in, so this tool doesn't pretend to.</div>
+
+  <div class="note no-print">
+    <p><strong>How the book scores each item</strong> (Chapter 4):</p>
+    <p><strong>High priority:</strong> plastic that touches hot food or drink, or plastic you use for food every day. Fix these first.<br>
+    <strong>Medium priority:</strong> daily-use items that shed fibers or touch your skin or mouth briefly.<br>
+    <strong>Low priority:</strong> occasional items. Replace them as they wear out.</p>
+    <p>Do not throw everything out. Tossing working items creates waste and cost. Replace high-priority items now and swap the rest as they wear out.</p>
+  </div>
+
+  <form id="audit" autocomplete="off" class="no-print">
+
+    <section class="room" data-room="Kitchen">
+      <h2>Kitchen</h2>
+
+      <label class="item"><input type="checkbox" data-priority="High" data-evidence="Strong">
+        <span class="item-main"><span class="item-name">Plastic containers used for microwaving or hot food</span>
+        <span class="item-swap">Better option: Glass or ceramic with a lid; reheat on a plate</span>
+        <span class="badges"><span class="badge high">High</span><span class="badge strong">Evidence: Strong</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="High" data-evidence="Strong">
+        <span class="item-main"><span class="item-name">Scratched, cloudy, or warped plastic containers</span>
+        <span class="item-swap">Better option: Glass jars (reuse grocery jars)</span>
+        <span class="badges"><span class="badge high">High</span><span class="badge strong">Evidence: Strong</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="High" data-evidence="Strong">
+        <span class="item-main"><span class="item-name">Plastic cutting boards with deep knife grooves</span>
+        <span class="item-swap">Better option: Wood or bamboo; oil occasionally</span>
+        <span class="badges"><span class="badge high">High</span><span class="badge strong">Evidence: Strong</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="High" data-evidence="Strong">
+        <span class="item-main"><span class="item-name">Plastic or &ldquo;silky&rdquo; pyramid tea bags</span>
+        <span class="item-swap">Better option: Loose-leaf tea with a stainless infuser</span>
+        <span class="badges"><span class="badge high">High</span><span class="badge strong">Evidence: Strong</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="High" data-evidence="Strong">
+        <span class="item-main"><span class="item-name">Plastic water bottles, especially warm ones</span>
+        <span class="item-swap">Better option: Stainless-steel or glass bottle</span>
+        <span class="badges"><span class="badge high">High</span><span class="badge strong">Evidence: Strong</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="High" data-evidence="Strong">
+        <span class="item-main"><span class="item-name">Baby bottles and formula-prep tools</span>
+        <span class="item-swap">Better option: Glass or stainless; see the safety note below</span>
+        <span class="badges"><span class="badge high">High</span><span class="badge strong">Evidence: Strong</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="Strong">
+        <span class="item-main"><span class="item-name">Kettle or coffee maker with plastic touching hot water</span>
+        <span class="item-swap">Better option: Stainless kettle, glass, or French press</span>
+        <span class="badges"><span class="badge med">Medium</span><span class="badge strong">Evidence: Strong</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="">
+        <span class="item-main"><span class="item-name">Scratched nonstick pans (also a PFAS concern)</span>
+        <span class="item-swap">Better option: Stainless steel, cast iron, carbon steel</span>
+        <span class="badges"><span class="badge med">Medium</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="">
+        <span class="item-main"><span class="item-name">Plastic spatulas, utensils, sponges</span>
+        <span class="item-swap">Better option: Wood or steel utensils; cellulose or natural-fiber cloths</span>
+        <span class="badges"><span class="badge med">Medium</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="">
+        <span class="item-main"><span class="item-name">Cling wrap and plastic bags for leftovers</span>
+        <span class="item-swap">Better option: Glass or stainless containers; plate over bowl</span>
+        <span class="badges"><span class="badge med">Medium</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Low" data-evidence="">
+        <span class="item-main"><span class="item-name">Plastic pantry containers for dry goods</span>
+        <span class="item-swap">Better option: Glass jars</span>
+        <span class="badges"><span class="badge low">Low</span></span></span></label>
+
+      <div class="note">
+        <p><strong>Safety note on infant formula (from the book):</strong> do not lower the water temperature to avoid plastic. Hot water is needed to make powdered formula safe. Instead, prepare formula in a glass or stainless container, let it cool to a safe feeding temperature, and then pour it into the bottle. Follow your pediatrician's and the formula maker's guidance.</p>
+      </div>
+    </section>
+
+    <section class="room" data-room="Bathroom">
+      <h2>Bathroom</h2>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="Emerging">
+        <span class="item-main"><span class="item-name">Cosmetics listing polyethylene, polypropylene, nylon-12, PMMA, or acrylates</span>
+        <span class="item-swap">Better option: Polymer-free products; check labels or the EWG Skin Deep database</span>
+        <span class="badges"><span class="badge med">Medium</span><span class="badge emerging">Evidence: Emerging</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="Emerging">
+        <span class="item-main"><span class="item-name">Exfoliating scrubs with &ldquo;beads&rdquo; or glitter</span>
+        <span class="item-swap">Better option: Sugar or salt scrub, washcloth</span>
+        <span class="badges"><span class="badge med">Medium</span><span class="badge emerging">Evidence: Emerging</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="">
+        <span class="item-main"><span class="item-name">Wet wipes (many contain plastic fibers)</span>
+        <span class="item-swap">Better option: Washcloths</span>
+        <span class="badges"><span class="badge med">Medium</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="">
+        <span class="item-main"><span class="item-name">Polyester microfiber towels and bath mats</span>
+        <span class="item-swap">Better option: Cotton or linen</span>
+        <span class="badges"><span class="badge med">Medium</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Low" data-evidence="">
+        <span class="item-main"><span class="item-name">Plastic toothbrush</span>
+        <span class="item-swap">Better option: Replaceable-head or bamboo handle (many still use nylon bristles)</span>
+        <span class="badges"><span class="badge low">Low</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Low" data-evidence="">
+        <span class="item-main"><span class="item-name">Plastic shampoo and soap bottles</span>
+        <span class="item-swap">Better option: Bar soap, shampoo bars, refill stations</span>
+        <span class="badges"><span class="badge low">Low</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Low" data-evidence="">
+        <span class="item-main"><span class="item-name">Nylon or PTFE dental floss</span>
+        <span class="item-swap">Better option: Silk or plant-based floss</span>
+        <span class="badges"><span class="badge low">Low</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Low" data-evidence="">
+        <span class="item-main"><span class="item-name">Plastic shower puffs</span>
+        <span class="item-swap">Better option: Natural loofah or washcloth</span>
+        <span class="badges"><span class="badge low">Low</span></span></span></label>
+    </section>
+
+    <section class="room" data-room="Closet and Laundry">
+      <h2>Closet and Laundry</h2>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="Emerging">
+        <span class="item-main"><span class="item-name">Polyester, nylon, and acrylic clothes worn daily</span>
+        <span class="item-swap">Better option: Cotton, linen, wool, hemp when replacing; secondhand</span>
+        <span class="badges"><span class="badge med">Medium</span><span class="badge emerging">Evidence: Emerging</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="Emerging">
+        <span class="item-main"><span class="item-name">Fleece jackets and blankets (heavy shedders)</span>
+        <span class="item-swap">Better option: Wool or cotton</span>
+        <span class="badges"><span class="badge med">Medium</span><span class="badge emerging">Evidence: Emerging</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="Emerging">
+        <span class="item-main"><span class="item-name">Washing machine with no fiber filter</span>
+        <span class="item-swap">Better option: Add a lint filter or wash bag; run full, cold, shorter cycles</span>
+        <span class="badges"><span class="badge med">Medium</span><span class="badge emerging">Evidence: Emerging</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="Emerging">
+        <span class="item-main"><span class="item-name">Synthetic activewear</span>
+        <span class="item-swap">Better option: Natural blends; wash in a bag and air-dry</span>
+        <span class="badges"><span class="badge med">Medium</span><span class="badge emerging">Evidence: Emerging</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="Emerging">
+        <span class="item-main"><span class="item-name">Polyester bedding and pillow fill</span>
+        <span class="item-swap">Better option: Cotton, wool, or down; wash regularly</span>
+        <span class="badges"><span class="badge med">Medium</span><span class="badge emerging">Evidence: Emerging</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Low" data-evidence="">
+        <span class="item-main"><span class="item-name">Dryer lint trap and vent</span>
+        <span class="item-swap">Better option: Clean after every load; air-dry when you can</span>
+        <span class="badges"><span class="badge low">Low</span></span></span></label>
+    </section>
+
+    <section class="room" data-room="Car">
+      <h2>Car</h2>
+
+      <label class="item"><input type="checkbox" data-priority="High" data-evidence="Strong">
+        <span class="item-main"><span class="item-name">Water bottles or food left in a hot car</span>
+        <span class="item-swap">Better option: Never leave them; use stainless steel</span>
+        <span class="badges"><span class="badge high">High</span><span class="badge strong">Evidence: Strong</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="High" data-evidence="Strong">
+        <span class="item-main"><span class="item-name">Disposable hot-drink cups and plastic lids</span>
+        <span class="item-swap">Better option: Your own stainless or ceramic cup</span>
+        <span class="badges"><span class="badge high">High</span><span class="badge strong">Evidence: Strong</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="Emerging">
+        <span class="item-main"><span class="item-name">Dusty dashboard, seats, and synthetic floor mats</span>
+        <span class="item-swap">Better option: Damp-wipe weekly; vacuum monthly with HEPA; ventilate</span>
+        <span class="badges"><span class="badge med">Medium</span><span class="badge emerging">Evidence: Emerging</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Medium" data-evidence="">
+        <span class="item-main"><span class="item-name">Plastic food containers kept in the car</span>
+        <span class="item-swap">Better option: Stainless tin or glass; take them in with you</span>
+        <span class="badges"><span class="badge med">Medium</span></span></span></label>
+
+      <label class="item"><input type="checkbox" data-priority="Low" data-evidence="">
+        <span class="item-main"><span class="item-name">Underinflated, misaligned, or worn tires</span>
+        <span class="item-swap">Better option: Keep properly inflated and aligned; combine trips</span>
+        <span class="badges"><span class="badge low">Low</span></span></span></label>
+    </section>
+
+    <button type="submit">Build my swap list</button>
+  </form>
+
+  <div id="results" class="hidden"></div>
+
+  <div class="card snap no-print">
+    <h2>Evidence Snapshot — Chapter 4 (the audit)</h2>
+    <p><strong>Strong:</strong> Heat and scratching increase release from plastic food contact items.</p>
+    <p><strong>Emerging:</strong> The relative importance of clothing, cosmetics, and car dust to your total exposure.</p>
+    <p><strong>Unproven:</strong> That replacing every plastic item at once is necessary, or even possible.</p>
+    <p>Items above carry an evidence tag only where one of the book's snapshot statements covers them. The rest carry the book's Chapter 4 priority ranking on its own — this tool doesn't invent grades the book didn't give.</p>
+  </div>
+
+  <div class="card no-print">
+    <h2>Strategies from Chapter 5</h2>
+    <p><strong>Quick start (do these today):</strong> switch to a stainless or glass water bottle, stop microwaving food in plastic, and swap plastic tea bags for loose-leaf. Together they address the best-supported sources.</p>
+    <p><strong>Water.</strong> Filter your tap water — reverse osmosis and fine carbon-block filters are widely used to reduce particles; check the manufacturer's test data and replace cartridges on schedule. With hard water, boil-and-filter is a useful trick, not a guarantee. Use bottled water when tap water is unsafe or unavailable, and keep it out of heat.</p>
+    <p><strong>Food and kitchen.</strong> Cook fresh most of the time. Never heat food in plastic — move it to glass or ceramic first, and let hot food cool a little before storing it. Store in glass or stainless steel. Switch to wood or bamboo cutting boards. Keep eating fish. Choose loose-leaf tea or confirmed plastic-free tea bags, and a French press or stainless pour-over for coffee.</p>
+    <p><strong>Air and dust.</strong> Wipe surfaces with a damp cloth and damp-mop floors; dry dusting just moves particles around. Vacuum with a HEPA filter, especially with synthetic carpet. Take shoes off at the door. Open windows for ten minutes a day when outdoor air is good.</p>
+    <p><strong>Clothing and laundry.</strong> Wash less often, in full loads, on cold, gentle cycles. Use a fiber-catching filter or bag. Air-dry when possible. When you next need to buy, favor cotton, linen, wool, or hemp, or buy secondhand. There is no need to discard clothes you own.</p>
+    <p><strong>Personal care.</strong> Scan labels for polyethylene, polypropylene, nylon-12, PMMA, and acrylates, especially in scrubs, glitter, and leave-on products. Swap wipes and scrubs for washcloths and simple sugar or salt scrubs.</p>
+    <p><strong>On the go.</strong> Keep a small kit in your bag or car: a stainless bottle, a travel cup, a cloth bag, a set of utensils, and a stainless or glass container. Ask for a ceramic mug when you stay in a café.</p>
+    <p><strong>What not to stress about.</strong> Cold produce in a plastic bag, a rare takeout meal, or a single plastic bottle in an emergency are not worth anxiety. If you remove plastic from heat, hot drinks, and daily food storage, you have covered the best-supported steps.</p>
+  </div>
+
+  <div class="card snap no-print">
+    <h2>Evidence Snapshot — Chapter 5 (the strategies)</h2>
+    <p><strong>Strong:</strong> Avoiding heating food in plastic reduces particle and chemical release; filtered or tap water typically has fewer particles than bottled in many comparisons.</p>
+    <p><strong>Emerging:</strong> Filter performance for nanoplastics; boil-and-filter for hard water; laundry filters; HEPA filtration; fresh-food diets lowering particle intake.</p>
+    <p><strong>Unproven:</strong> That any of these steps measurably changes your health outcomes. No human trials have tested this yet.</p>
+  </div>
+
+  <footer>
+    <p>This audit is the working companion to <em>Reduce Your Microplastic Exposure</em> by George Brown (Kingly Digital) — the full book carries the science chapters, the recipes and low-plastic 7-day plan, and the 30-Day Challenge.</p>
+    <p>This book is for general information only and is not medical advice. Research on microplastics and human health is young and changing fast. Nothing here diagnoses, treats, or prevents any disease. Talk with a qualified healthcare professional before changing your diet, starting supplements, or making major lifestyle changes, especially if you are pregnant, are caring for an infant, have a medical condition, or take medication.</p>
+    <p>Copyright © 2026 George Brown. All rights reserved. Nothing you tick is stored or sent anywhere — your audit is worked out on your device.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ORDER = ["High","Medium","Low"];
+  var form = document.getElementById("audit");
+  var results = document.getElementById("results");
+
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var picked = {High:[], Medium:[], Low:[]};
+    var counts = {High:0, Medium:0, Low:0};
+    var boxes = form.querySelectorAll('input[type="checkbox"]:checked');
+    boxes.forEach(function(box){
+      var main = box.closest(".item").querySelector(".item-main");
+      var room = box.closest(".room").getAttribute("data-room");
+      var item = {
+        name: main.querySelector(".item-name").textContent.trim(),
+        swap: main.querySelector(".item-swap").textContent.trim(),
+        room: room,
+        evidence: box.getAttribute("data-evidence") || ""
+      };
+      picked[box.getAttribute("data-priority")].push(item);
+      counts[box.getAttribute("data-priority")]++;
+    });
+
+    var total = counts.High + counts.Medium + counts.Low;
+    var html = "";
+    if (total === 0) {
+      html = '<div class="card"><p class="big">Nothing ticked yet</p>' +
+        '<p>Walk the rooms above and tick what you own or use — then build the list again. An empty list here means an empty audit, not a plastic-free home.</p></div>';
+      results.innerHTML = html;
+      results.classList.remove("hidden");
+      results.scrollIntoView({behavior:"smooth"});
+      return;
+    }
+
+    html += '<div class="card"><p class="big">Your swap list</p>' +
+      '<p>You ticked ' + total + ' item' + (total === 1 ? "" : "s") + ': ' +
+      counts.High + ' High, ' + counts.Medium + ' Medium, ' + counts.Low + ' Low. ' +
+      'Every High item is your first priority. Pick your top three swaps per room and set a date for each — small, scheduled changes beat vague intentions. Replace high-priority items now and swap the rest as they wear out.</p></div>';
+
+    ORDER.forEach(function(p){
+      if (!picked[p].length) return;
+      html += '<div class="card"><h2>' + p + ' priority</h2><ul>';
+      picked[p].forEach(function(it){
+        html += '<li><strong>' + esc(it.name) + '</strong> (' + esc(it.room) + ')<br>' +
+          esc(it.swap) +
+          (it.evidence ? '<br><span class="badge ' + (it.evidence === "Strong" ? "strong" : "emerging") + '">Evidence: ' + esc(it.evidence) + '</span>' : '') +
+          '</li>';
+      });
+      html += '</ul></div>';
+    });
+
+    html += '<div class="card"><p>The book suggests repeating the audit on Day 29 of its 30-Day Challenge to see how far you have come.</p>' +
+      '<button type="button" class="secondary" id="printBtn">Print / save my list</button></div>';
+
+    results.innerHTML = html;
+    results.classList.remove("hidden");
+    document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+    results.scrollIntoView({behavior:"smooth"});
+  });
+})();
+</script>
+</body>
+</html>
